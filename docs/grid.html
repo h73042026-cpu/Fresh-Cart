@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			name="description"
+			content="Utilities for specifying the columns in a grid layout.
+		"
+		/>
+		<meta name="keywords" content="" />
+		<meta name="author" content="Codescandy" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link href="../assets/libs/prismjs/themes/prism-okaidia.min.css" rel="stylesheet" />
+		<link rel="shortcut icon" type="image/x-icon" href="../assets/images/favicon/favicon.ico" />
+
+<!-- Libs CSS -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.46.0/tabler-icons.min.css" />
+<link rel="stylesheet" href="../assets/libs/simplebar/dist/simplebar.min.css" />
+
+<!-- Theme CSS -->
+<link rel="stylesheet" href="../assets/css/theme.min.css">
+ <!-- Analytics Code -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M8S4MT3EYG"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+        dataLayer.push(arguments);
+    }
+    gtag("js", new Date());
+
+    gtag("config", "G-M8S4MT3EYG");
+</script>
+<script type="text/javascript">
+    (function (c, l, a, r, i, t, y) {
+        c[a] =
+            c[a] ||
+            function () {
+                (c[a].q = c[a].q || []).push(arguments);
+            };
+        t = l.createElement(r);
+        t.async = 1;
+        t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0];
+        y.parentNode.insertBefore(t, y);
+    })(window, document, "clarity", "script", "mzh5eyaatk");
+</script>
+<!-- Affiliate tracking script -->
+<script>window.lemonSqueezyAffiliateConfig = { store: "codescandy" };</script>
+<script src="https://lmsqueezy.com/affiliate.js" defer></script>
+		<title>TailwindCSS Grid - eCommerce HTML Template - FreshCart</title>
+	</head>
+	<body>
+		<main class="docs-main-wrapper">
+			<!-- Docs navbar -->
+<header>
+	<nav class="navbar lg:flex lg:justify-between lg:flex-wrap shadow w-full fixed navbar-default z-40 bg-white">
+		<div class="container-fluid mx-auto w-full xl:px-4 lg:px-0 flex items-center">
+			<a href="../index.html"><img src="../assets/images/logo/freshcart-logo.svg" alt /></a>
+
+			<ul class="navbar-nav ml-auto flex-row items-center flex">
+				<li class="nav-item hidden md:block mr-4">
+					<a class="nav-link !border-b-0" href="grid.html#!">
+						<div class="flex items-center gap-2">
+							<span>
+								<svg
+									xmlns="http://www.w3.org/2000/svg"
+									width="18"
+									height="18"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									class="icon icon-tabler icons-tabler-outline icon-tabler-device-desktop"
+								>
+									<path stroke="none" d="M0 0h24v24H0z" fill="none" />
+									<path d="M3 5a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-10z" />
+									<path d="M7 20h10" />
+									<path d="M9 16v4" />
+									<path d="M15 16v4" />
+								</svg>
+							</span>
+							<span>Live Preview</span>
+						</div>
+					</a>
+				</li>
+				<li class="nav-item">
+					<a
+						class="btn flex items-center gap-x-2 bg-green-600 text-white border-green-600 disabled:opacity-50 disabled:pointer-events-none hover:text-white hover:bg-green-700 hover:border-green-700 active:bg-green-700 active:border-green-700 focus:outline-none focus:ring-4 focus:ring-green-300"
+						href="https://codescandy.lemonsqueezy.com/buy/7b77d92f-acf6-4fdc-885b-00fa9a0786e4"
+						target="_blank"
+					>
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							width="16"
+							height="16"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							class="icon icon-tabler icons-tabler-outline icon-tabler-device-desktop"
+						>
+							<path stroke="none" d="M0 0h24v24H0z" fill="none" />
+							<path d="M3 5a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-10z" />
+							<path d="M7 20h10" />
+							<path d="M9 16v4" />
+							<path d="M15 16v4" />
+						</svg>
+						Buy now
+					</a>
+				</li>
+				<li class="nav-item lg:hidden">
+					<button class="navbar-toggler btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#docsSidebar">
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							class="icon icon-tabler icon-tabler-menu-2 text-gray-800"
+							width="24"
+							height="24"
+							viewBox="0 0 24 24"
+							stroke-width="1.5"
+							stroke="currentColor"
+							fill="none"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+							<path d="M4 6l16 0"></path>
+							<path d="M4 12l16 0"></path>
+							<path d="M4 18l16 0"></path>
+						</svg>
+					</button>
+				</li>
+			</ul>
+		</div>
+	</nav>
+</header>
+
+			<!-- left sidebar -->
+			<!-- Side navbar -->
+<aside class="docs-nav-sidebar">
+	<div class="docs-nav">
+		<div class="offcanvas-md offcanvas-left" id="docsSidebar" data-bs-scroll="true">
+			<div class="!pt-16 lg:!pt-0 items-center">
+				<ul class="navbar-nav flex-col" id="sidebarnav">
+					<li class="px-6 my-4">
+						<span class="text-gray-900 font-bold">Getting Started</span>
+					</li>
+					<li class="nav-item"><a href="index.html" class="nav-link">Introduction</a></li>
+					<li class="nav-item"><a href="environment-setup.html" class="nav-link">Environment setup</a></li>
+					<li class="nav-item"><a href="working-with-gulp.html" class="nav-link">Working with Gulp</a></li>
+					<li class="nav-item"><a href="tailwindcss.html" class="nav-link">TailwindCSS</a></li>
+					<li class="nav-item"><a href="compiled-files.html" class="nav-link">Compiled Files</a></li>
+					<li class="nav-item"><a href="file-structure.html" class="nav-link">File Structure</a></li>
+					<li class="nav-item"><a href="resources-assets.html" class="nav-link">Resources & assets</a></li>
+					<li class="nav-item"><a href="changelog.html" class="nav-link">Changelog</a></li>
+
+					<li>
+						<div class="border-b border-gray-300 my-4"></div>
+					</li>
+					<li class="px-6 my-4">
+						<span class="text-gray-900 font-bold">Foundation</span>
+					</li>
+					<li class="nav-item"><a href="typography.html" class="nav-link">Typography</a></li>
+					<li class="nav-item"><a href="colors.html" class="nav-link">Colors</a></li>
+					<li class="nav-item"><a href="grid.html" class="nav-link">Grid</a></li>
+					<li class="nav-item"><a href="shadows.html" class="nav-link">Shadows</a></li>
+
+					<li>
+						<div class="border-b border-gray-300 my-4"></div>
+					</li>
+					<li class="px-6 my-4">
+						<span class="text-gray-900 font-bold">Components</span>
+					</li>
+
+					<li class="nav-item"><a href="accordion.html" class="nav-link">Accordion</a></li>
+					<li class="nav-item"><a href="alerts.html" class="nav-link">Alerts</a></li>
+					<li class="nav-item"><a href="avatar.html" class="nav-link">Avatar</a></li>
+					<li class="nav-item"><a href="badge.html" class="nav-link">Badge</a></li>
+					<li class="nav-item"><a href="blockquote.html" class="nav-link">Blockquote</a></li>
+					<li class="nav-item"><a href="breadcrumb.html" class="nav-link">Breadcrumb</a></li>
+					<li class="nav-item"><a href="button.html" class="nav-link">Buttons</a></li>
+					<li class="nav-item"><a href="button-group.html" class="nav-link">Button group</a></li>
+					<li class="nav-item"><a href="https://freshcart-tailwind.codescandy.com/docs/card.html" class="nav-link">Card</a></li>
+
+					<li class="nav-item"><a href="collapse.html" class="nav-link">Collapse</a></li>
+					<li class="nav-item"><a href="dropdown.html" class="nav-link">Dropdowns</a></li>
+					<li class="nav-item">
+						<a href="forms.html" class="nav-link">Forms</a>
+					</li>
+					<li class="nav-item"><a href="list-group.html" class="nav-link">List group</a></li>
+					<li class="nav-item"><a href="modal.html" class="nav-link">Modal</a></li>
+					<li class="nav-item"><a href="nav-tabs.html" class="nav-link">Navs & tabs</a></li>
+					<li class="nav-item"><a href="offcanvas.html" class="nav-link">Offcanvas</a></li>
+					<li class="nav-item"><a href="pagination.html" class="nav-link">Pagination</a></li>
+
+					<li class="nav-item"><a href="popover.html" class="nav-link">Popover</a></li>
+					<li class="nav-item"><a href="progress.html" class="nav-link">Progress</a></li>
+
+					<li class="nav-item"><a href="spinners.html" class="nav-link">Spinners</a></li>
+					<li class="nav-item"><a href="table.html" class="nav-link">Tables</a></li>
+					<li class="nav-item"><a href="toast.html" class="nav-link">Toasts</a></li>
+					<li class="nav-item"><a href="tooltip.html" class="nav-link">Tooltips</a></li>
+				</ul>
+			</div>
+		</div>
+	</div>
+</aside>
+
+			<!-- Wrapper  -->
+			<div class="docs-wrapper">
+				<div class="docs-content">
+					<div class="container">
+						<div class="grid grid-cols-12">
+							<div class="2xl:col-start-2 2xl:col-end-11 lg:col-start-2 lg:col-end-12 col-span-12">
+								<div class="flex flex-col gap-2 mb-10">
+									<h1 class="font-bold text-lg lg:text-3xl">Tailwind CSS Grid</h1>
+									<p class="text-md text-gray-500">
+										Grid system from Tailwind CSS, refer to the
+										<a href="https://tailwindcss.com/" class="text-green-600">official doc</a>
+										for more detail usage
+									</p>
+								</div>
+							</div>
+
+							<div class="2xl:col-start-2 2xl:col-end-11 lg:col-start-2 lg:col-end-12 col-span-12">
+								<div class="flex flex-col mb-10">
+									<div class="mb-4">
+										<h2 class="text-lg">Grid Template Columns</h2>
+										<p>Use the grid-cols-{n} utilities to create grids with n equally sized columns.</p>
+									</div>
+									<!-- Card -->
+									<div>
+										<ul class="nav nav-line-bottom !mb-4 border-b border-gray-300 pl-0 !overflow-x-hidden" id="pills-tab-grid" role="tablist">
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link active"
+													id="pills-grid-design-tab"
+													data-bs-toggle="pill"
+													href="grid.html#pills-grid-design"
+													role="tab"
+													aria-controls="pills-grid-design"
+													aria-selected="true"
+												>
+													Design
+												</a>
+											</li>
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link"
+													id="pills-grid-html-tab"
+													data-bs-toggle="pill"
+													href="grid.html#pills-grid-html"
+													role="tab"
+													aria-controls="pills-grid-html"
+													aria-selected="false"
+												>
+													HTML
+												</a>
+											</li>
+										</ul>
+										<!-- Tab content -->
+										<div class="tab-content" id="pills-tabContent-grid">
+											<div class="tab-pane tab-example-design fade show active" id="pills-grid-design" role="tabpanel" aria-labelledby="pills-grid-design-tab">
+												<div class="grid grid-cols-4 gap-4 font-mono text-white text-sm text-center font-bold leading-6 bg-stripes-fuchsia rounded-lg">
+													<div class="p-4 rounded-lg shadow-lg bg-fuchsia-500">01</div>
+													<div class="p-4 rounded-lg shadow-lg bg-fuchsia-500">02</div>
+													<div class="p-4 rounded-lg shadow-lg bg-fuchsia-500">03</div>
+													<div class="p-4 rounded-lg shadow-lg bg-fuchsia-500">04</div>
+													<div class="p-4 rounded-lg shadow-lg bg-fuchsia-500">05</div>
+													<div class="p-4 rounded-lg shadow-lg bg-fuchsia-500">06</div>
+													<div class="p-4 rounded-lg shadow-lg bg-fuchsia-500">07</div>
+													<div class="p-4 rounded-lg shadow-lg bg-fuchsia-500">08</div>
+													<div class="p-4 rounded-lg shadow-lg bg-fuchsia-500">09</div>
+												</div>
+											</div>
+											<div class="tab-pane tab-example-html fade" id="pills-grid-html" role="tabpanel" aria-labelledby="pills-grid-html-tab">
+												<pre
+													class="language-markup"
+													tabindex="0"
+												><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>grid grid-cols-4 gap-4<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span>01<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+  <span class="token comment">&lt;!-- ... --&gt;</span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span>09<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span></code></pre>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="flex flex-col mb-10">
+									<div class="mb-4">
+										<h2 class="text-lg">Grid Column Start / End</h2>
+										<p>Use the col-span-{n} utilities to make an element span n columns.</p>
+									</div>
+									<!-- Card -->
+									<div>
+										<ul class="nav nav-line-bottom !mb-4 border-b border-gray-300 pl-0 !overflow-x-hidden" id="pills-tab-gridstartend" role="tablist">
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link active"
+													id="pills-gridstartend-design-tab"
+													data-bs-toggle="pill"
+													href="grid.html#pills-gridstartend-design"
+													role="tab"
+													aria-controls="pills-gridstartend-design"
+													aria-selected="true"
+												>
+													Design
+												</a>
+											</li>
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link"
+													id="pills-gridstartend-html-tab"
+													data-bs-toggle="pill"
+													href="grid.html#pills-gridstartend-html"
+													role="tab"
+													aria-controls="pills-gridstartend-html"
+													aria-selected="false"
+												>
+													HTML
+												</a>
+											</li>
+										</ul>
+										<!-- Tab content -->
+										<div class="tab-content" id="pills-tabContent-gridstartend">
+											<div class="tab-pane tab-example-design fade show active" id="pills-gridstartend-design" role="tabpanel" aria-labelledby="pills-gridstartend-design-tab">
+												<div class="grid grid-cols-3 gap-4 font-mono text-white text-sm text-center font-bold leading-6">
+													<div class="p-4 rounded-lg bg-indigo-300">01</div>
+													<div class="p-4 rounded-lg bg-indigo-300">02</div>
+													<div class="p-4 rounded-lg bg-indigo-300">03</div>
+													<div class="p-4 rounded-lg shadow-lg bg-indigo-500 col-span-2">04</div>
+													<div class="p-4 rounded-lg bg-indigo-300">05</div>
+													<div class="p-4 rounded-lg bg-indigo-300">06</div>
+													<div class="p-4 rounded-lg shadow-lg bg-indigo-500 col-span-2">07</div>
+												</div>
+											</div>
+											<div class="tab-pane tab-example-html fade" id="pills-gridstartend-html" role="tabpanel" aria-labelledby="pills-gridstartend-html-tab">
+												<pre
+													class="language-markup"
+													tabindex="0"
+												><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>grid grid-cols-3 gap-4<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>...<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>01<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>...<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>02<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>...<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>03<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>col-span-2 ...<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>04<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>...<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>05<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>...<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>06<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>col-span-2 ...<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>07<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span></code></pre>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="flex flex-col mb-10">
+									<div class="mb-4">
+										<h2 class="text-lg">Grid Column Start / End Line</h2>
+										<p>
+											Use the col-start-{n} and col-end-{n} utilities to make an element start or end at the nth grid line. These can also be combined with the col-span-{n} utilities to span a
+											specific number of columns.
+										</p>
+									</div>
+									<!-- Card -->
+									<div>
+										<ul class="nav nav-line-bottom !mb-4 border-b border-gray-300 pl-0 !overflow-x-hidden" id="pills-tab-gridstartendline" role="tablist">
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link active"
+													id="pills-gridstartendline-design-tab"
+													data-bs-toggle="pill"
+													href="grid.html#pills-gridstartendline-design"
+													role="tab"
+													aria-controls="pills-gridstartendline-design"
+													aria-selected="true"
+												>
+													Design
+												</a>
+											</li>
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link"
+													id="pills-gridstartendline-html-tab"
+													data-bs-toggle="pill"
+													href="grid.html#pills-gridstartendline-html"
+													role="tab"
+													aria-controls="pills-gridstartendline-html"
+													aria-selected="false"
+												>
+													HTML
+												</a>
+											</li>
+										</ul>
+										<!-- Tab content -->
+										<div class="tab-content" id="pills-tabContent-gridstartendline">
+											<div class="tab-pane tab-example-design fade show active" id="pills-gridstartendline-design" role="tabpanel" aria-labelledby="pills-gridstartendline-design-tab">
+												<div class="grid grid-cols-6 gap-4">
+													<div class="p-4 rounded-lg text-center font-semibold text-white col-start-2 col-span-4 shadow-lg bg-sky-500">01</div>
+													<div class="p-4 rounded-lg text-center font-semibold text-white col-start-1 col-end-3 shadow-lg bg-sky-500">02</div>
+													<div class="p-4 rounded-lg text-center font-semibold text-white col-end-7 col-span-2 shadow-lg bg-sky-500">03</div>
+													<div class="p-4 rounded-lg text-center font-semibold text-white col-start-1 col-end-7 shadow-lg bg-sky-500">04</div>
+												</div>
+											</div>
+											<div class="tab-pane tab-example-html fade" id="pills-gridstartendline-html" role="tabpanel" aria-labelledby="pills-gridstartendline-html-tab">
+												<pre
+													class="language-markup"
+													tabindex="0"
+												><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>grid grid-cols-6 gap-4<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>col-start-2 col-span-4 ...<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>01<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>col-start-1 col-end-3 ...<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>02<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>col-end-7 col-span-2 ...<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>03<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>col-start-1 col-end-7 ...<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>04<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span></code></pre>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="flex flex-col mb-10">
+									<div class="mb-4">
+										<h2 class="text-lg">Grid Template Rows</h2>
+										<p>Use the grid-rows-{n} utilities to create grids with n equally sized rows.</p>
+									</div>
+									<!-- Card -->
+									<div>
+										<ul class="nav nav-line-bottom !mb-4 border-b border-gray-300 pl-0 !overflow-x-hidden" id="pills-tab-gridtemplaterow" role="tablist">
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link active"
+													id="pills-gridtemplaterow-design-tab"
+													data-bs-toggle="pill"
+													href="grid.html#pills-gridtemplaterow-design"
+													role="tab"
+													aria-controls="pills-gridtemplaterow-design"
+													aria-selected="true"
+												>
+													Design
+												</a>
+											</li>
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link"
+													id="pills-gridtemplaterow-html-tab"
+													data-bs-toggle="pill"
+													href="grid.html#pills-gridtemplaterow-html"
+													role="tab"
+													aria-controls="pills-gridtemplaterow-html"
+													aria-selected="false"
+												>
+													HTML
+												</a>
+											</li>
+										</ul>
+										<!-- Tab content -->
+										<div class="tab-content" id="pills-tabContent-gridtemplaterow">
+											<div class="tab-pane tab-example-design fade show active" id="pills-gridtemplaterow-design" role="tabpanel" aria-labelledby="pills-gridtemplaterow-design-tab">
+												<div class="grid grid-rows-4 grid-flow-col gap-4 font-mono text-white text-sm text-center font-bold leading-6 bg-stripes-pink rounded-lg">
+													<div class="p-4 rounded-lg shadow-lg bg-pink-500">01</div>
+													<div class="p-4 rounded-lg shadow-lg bg-pink-500">02</div>
+													<div class="p-4 rounded-lg shadow-lg bg-pink-500">03</div>
+													<div class="p-4 rounded-lg shadow-lg bg-pink-500">04</div>
+													<div class="p-4 rounded-lg shadow-lg bg-pink-500">05</div>
+													<div class="p-4 rounded-lg shadow-lg bg-pink-500">06</div>
+													<div class="p-4 rounded-lg shadow-lg bg-pink-500">07</div>
+													<div class="p-4 rounded-lg shadow-lg bg-pink-500">08</div>
+													<div class="p-4 rounded-lg shadow-lg bg-pink-500">09</div>
+												</div>
+											</div>
+											<div class="tab-pane tab-example-html fade" id="pills-gridtemplaterow-html" role="tabpanel" aria-labelledby="pills-gridtemplaterow-html-tab">
+												<pre
+													class="language-markup"
+													tabindex="0"
+												><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>grid grid-rows-4 grid-flow-col gap-4<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span>01<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+  <span class="token comment">&lt;!-- ... --&gt;</span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span>09<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span></code></pre>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="flex flex-col mb-10">
+									<div class="mb-4">
+										<h2 class="text-lg">Grid Row Start / End Line</h2>
+										<p>
+											Use the row-start-{n} and row-end-{n} utilities to make an element start or end at the nth grid line. These can also be combined with the row-span-{n} utilities to span a
+											specific number of rows.
+										</p>
+									</div>
+									<!-- Card -->
+									<div>
+										<ul class="nav nav-line-bottom !mb-4 border-b border-gray-300 pl-0 !overflow-x-hidden" id="pills-tab-gridtemplaterowend" role="tablist">
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link active"
+													id="pills-gridtemplaterowend-design-tab"
+													data-bs-toggle="pill"
+													href="grid.html#pills-gridtemplaterowend-design"
+													role="tab"
+													aria-controls="pills-gridtemplaterowend-design"
+													aria-selected="true"
+												>
+													Design
+												</a>
+											</li>
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link"
+													id="pills-gridtemplaterowend-html-tab"
+													data-bs-toggle="pill"
+													href="grid.html#pills-gridtemplaterowend-html"
+													role="tab"
+													aria-controls="pills-gridtemplaterowend-html"
+													aria-selected="false"
+												>
+													HTML
+												</a>
+											</li>
+										</ul>
+										<!-- Tab content -->
+										<div class="tab-content" id="pills-tabContent-gridtemplaterowend">
+											<div class="tab-pane tab-example-design fade show active" id="pills-gridtemplaterowend-design" role="tabpanel" aria-labelledby="pills-gridtemplaterowend-design-tab">
+												<div class="grid grid-rows-3 grid-flow-col gap-4">
+													<div class="p-4 rounded-lg text-center font-semibold text-white row-start-2 row-span-2 bg-blue-500 place-content-center">01</div>
+													<div class="p-4 rounded-lg text-center font-semibold text-white row-end-3 row-span-2 bg-blue-500 place-content-center">02</div>
+													<div class="p-4 rounded-lg text-center font-semibold text-white row-start-1 row-end-4 bg-blue-500 place-content-center">03</div>
+												</div>
+											</div>
+											<div class="tab-pane tab-example-html fade" id="pills-gridtemplaterowend-html" role="tabpanel" aria-labelledby="pills-gridtemplaterowend-html-tab">
+												<pre
+													class="language-markup"
+													tabindex="0"
+												><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>grid grid-rows-3 grid-flow-col gap-4<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>row-start-2 row-span-2 ...<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>01<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>row-end-3 row-span-2 ...<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>02<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>row-start-1 row-end-4 ...<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>03<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span></code></pre>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="flex flex-col mb-10">
+									<div class="mb-4">
+										<h2 class="text-lg">Grid Row Start / End</h2>
+										<p>Use the row-span-{n} utilities to make an element span n rows.</p>
+									</div>
+									<!-- Card -->
+									<div>
+										<ul class="nav nav-line-bottom !mb-4 border-b border-gray-300 pl-0 !overflow-x-hidden" id="pills-tab-gridrow-design" role="tablist">
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link active"
+													id="pills-gridrow-design-tab"
+													data-bs-toggle="pill"
+													href="grid.html#pills-gridrow-design"
+													role="tab"
+													aria-controls="pills-gridrow-design"
+													aria-selected="true"
+												>
+													Design
+												</a>
+											</li>
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link"
+													id="pills-gridrow-html-tab"
+													data-bs-toggle="pill"
+													href="grid.html#pills-gridrow-html"
+													role="tab"
+													aria-controls="pills-gridrow-html"
+													aria-selected="false"
+												>
+													HTML
+												</a>
+											</li>
+										</ul>
+										<!-- Tab content -->
+										<div class="tab-content" id="pills-tabContent-gridrow">
+											<div class="tab-pane tab-example-design fade show active" id="pills-gridrow-design" role="tabpanel" aria-labelledby="pills-gridrow-design-tab">
+												<div class="grid grid-rows-3 grid-flow-col gap-4">
+													<div class="p-4 rounded-lg text-center font-semibold text-white row-span-3 bg-fuchsia-500 grid place-content-center">01</div>
+													<div class="p-4 rounded-lg text-center font-semibold text-white col-span-2 bg-fuchsia-300 grid place-content-center">02</div>
+													<div class="p-4 rounded-lg text-center font-semibold text-white row-span-2 col-span-2 bg-fuchsia-500 grid place-content-center">03</div>
+												</div>
+											</div>
+											<div class="tab-pane tab-example-html fade" id="pills-gridrow-html" role="tabpanel" aria-labelledby="pills-gridrow-html-tab">
+												<pre
+													class="language-markup"
+													tabindex="0"
+												><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>grid grid-rows-3 grid-flow-col gap-4<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>row-span-3 ...<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>01<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>col-span-2 ...<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>02<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>row-span-2 col-span-2 ...<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>03<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span></code></pre>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="flex flex-col mb-10">
+									<div class="mb-4">
+										<h2 class="text-lg">Grid Auto Flow</h2>
+										<p>Use the grid-flow-{keyword} utilities to control how the auto-placement algorithm works for a grid layout.</p>
+									</div>
+									<!-- Card -->
+									<div>
+										<ul class="nav nav-line-bottom !mb-4 border-b border-gray-300 pl-0 !overflow-x-hidden" id="pills-tab-gridautoflow" role="tablist">
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link active"
+													id="pills-gridautoflow-design-tab"
+													data-bs-toggle="pill"
+													href="grid.html#pills-gridautoflow-design"
+													role="tab"
+													aria-controls="pills-gridautoflow-design"
+													aria-selected="true"
+												>
+													Design
+												</a>
+											</li>
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link"
+													id="pills-gridautoflow-html-tab"
+													data-bs-toggle="pill"
+													href="grid.html#pills-gridautoflow-html"
+													role="tab"
+													aria-controls="pills-gridautoflow-html"
+													aria-selected="false"
+												>
+													HTML
+												</a>
+											</li>
+										</ul>
+										<!-- Tab content -->
+										<div class="tab-content" id="pills-tabContent-gridautoflow">
+											<div class="tab-pane tab-example-design fade show active" id="pills-gridautoflow-design" role="tabpanel" aria-labelledby="pills-gridautoflow-design-tab">
+												<div class="grid grid-flow-row-dense grid-cols-3 grid-rows-3 gap-4">
+													<div class="p-4 rounded-lg text-center font-semibold text-white col-span-2 bg-purple-300">01</div>
+													<div class="p-4 rounded-lg text-center font-semibold text-white col-span-2 bg-purple-300">02</div>
+													<div class="p-4 rounded-lg text-center font-semibold text-white shadow-lg bg-purple-500">03</div>
+													<div class="p-4 rounded-lg text-center font-semibold text-white bg-purple-300">04</div>
+													<div class="p-4 rounded-lg text-center font-semibold text-white bg-purple-300">05</div>
+												</div>
+											</div>
+											<div class="tab-pane tab-example-html fade" id="pills-gridautoflow-html" role="tabpanel" aria-labelledby="pills-gridautoflow-html-tab">
+												<pre
+													class="language-markup"
+													tabindex="0"
+												><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>grid grid-flow-row-dense grid-cols-3 grid-rows-3 ...<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>col-span-2<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>01<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>col-span-2<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>02<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span>03<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span>04<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span>05<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span></code></pre>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="flex flex-col mb-10">
+									<div class="mb-4">
+										<h2 class="text-lg">Grid Auto Columns</h2>
+										<p>Use the auto-cols-{size} utilities to control the size of implicitly-created grid columns.</p>
+									</div>
+									<!-- Card -->
+									<div>
+										<ul class="nav nav-line-bottom !mb-4 border-b border-gray-300 pl-0 !overflow-x-hidden" id="pills-tab-gridautocolumn" role="tablist">
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link active"
+													id="pills-gridautocolumn-design-tab"
+													data-bs-toggle="pill"
+													href="grid.html#pills-gridautocolumn-design"
+													role="tab"
+													aria-controls="pills-gridautocolumn-design"
+													aria-selected="true"
+												>
+													Design
+												</a>
+											</li>
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link"
+													id="pills-gridautocolumn-html-tab"
+													data-bs-toggle="pill"
+													href="grid.html#pills-gridautocolumn-html"
+													role="tab"
+													aria-controls="pills-gridautocolumn-html"
+													aria-selected="false"
+												>
+													HTML
+												</a>
+											</li>
+										</ul>
+										<!-- Tab content -->
+										<div class="tab-content" id="pills-tabContent-gridautocolumn">
+											<div class="tab-pane tab-example-design fade show active" id="pills-gridautocolumn-design" role="tabpanel" aria-labelledby="pills-gridautocolumn-design-tab">
+												<div class="grid grid-flow-col auto-cols-max gap-4">
+													<div class="p-4 rounded-lg text-center font-semibold text-white shadow-lg bg-emerald-500">01</div>
+													<div class="p-4 rounded-lg text-center font-semibold text-white shadow-lg bg-emerald-500">02</div>
+													<div class="p-4 rounded-lg text-center font-semibold text-white shadow-lg bg-emerald-500">03</div>
+												</div>
+											</div>
+											<div class="tab-pane tab-example-html fade" id="pills-gridautocolumn-html" role="tabpanel" aria-labelledby="pills-gridautocolumn-html-tab">
+												<pre
+													class="language-markup"
+													tabindex="0"
+												><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>grid grid-flow-col auto-cols-max<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span>01<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span>02<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span>03<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+											</code></pre>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="flex flex-col mb-10">
+									<div class="mb-4">
+										<h2 class="text-lg">Grid Auto Rows</h2>
+										<p>Use the auto-rows-{size} utilities to control the size implicitly-created grid rows.</p>
+									</div>
+									<!-- Card -->
+									<div>
+										<ul class="nav nav-line-bottom !mb-4 border-b border-gray-300 pl-0 !overflow-x-hidden" id="pills-tab-gridautorows" role="tablist">
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link active"
+													id="pills-gridautorows-design-tab"
+													data-bs-toggle="pill"
+													href="grid.html#pills-gridautorows-design"
+													role="tab"
+													aria-controls="pills-gridautorows-design"
+													aria-selected="true"
+												>
+													Design
+												</a>
+											</li>
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link"
+													id="pills-gridautorows-html-tab"
+													data-bs-toggle="pill"
+													href="grid.html#pills-gridautorows-html"
+													role="tab"
+													aria-controls="pills-gridautorows-html"
+													aria-selected="false"
+												>
+													HTML
+												</a>
+											</li>
+										</ul>
+										<!-- Tab content -->
+										<div class="tab-content" id="pills-tabContent-gridautorows">
+											<div class="tab-pane tab-example-design fade show active" id="pills-gridautorows-design" role="tabpanel" aria-labelledby="pills-gridautorows-design-tab">
+												<div class="grid grid-flow-row auto-rows-max gap-4">
+													<div class="p-4 rounded-lg text-center font-semibold text-white shadow-lg bg-amber-500">01</div>
+													<div class="p-4 rounded-lg text-center font-semibold text-white shadow-lg bg-amber-500">02</div>
+													<div class="p-4 rounded-lg text-center font-semibold text-white shadow-lg bg-amber-500">03</div>
+												</div>
+											</div>
+											<div class="tab-pane tab-example-html fade" id="pills-gridautorows-html" role="tabpanel" aria-labelledby="pills-gridautorows-html-tab">
+												<pre
+													class="language-markup"
+													tabindex="0"
+												><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>grid grid-flow-row auto-rows-max gap-4<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>p-4 rounded-lg text-center font-semibold text-white shadow-lg bg-amber-500<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>01<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>p-4 rounded-lg text-center font-semibold text-white shadow-lg bg-amber-500<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>02<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>p-4 rounded-lg text-center font-semibold text-white shadow-lg bg-amber-500<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>03<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span></code></pre>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</main>
+
+		<!-- Libs JS -->
+<script src="../assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/libs/simplebar/dist/simplebar.min.js"></script>
+
+<!-- Theme JS -->
+
+<script src="../assets/js/theme.min.js"></script>
+
+
+		<script src="../assets/libs/prismjs/prism.js"></script>
+		<script src="../assets/libs/prismjs/plugins/toolbar/prism-toolbar.min.js"></script>
+		<script src="../assets/libs/prismjs/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+		<script src="../assets/js/vendors/sidebar-menu.js"></script>
+	</body>
+</html>

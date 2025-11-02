@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			name="description"
+			content="Extending Tailwind with reusable third-party plugins.
+		"
+		/>
+		<meta name="keywords" content="" />
+		<meta name="author" content="Codescandy" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link href="../assets/libs/prismjs/themes/prism-okaidia.min.css" rel="stylesheet" />
+		<link rel="shortcut icon" type="image/x-icon" href="../assets/images/favicon/favicon.ico" />
+
+<!-- Libs CSS -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.46.0/tabler-icons.min.css" />
+<link rel="stylesheet" href="../assets/libs/simplebar/dist/simplebar.min.css" />
+
+<!-- Theme CSS -->
+<link rel="stylesheet" href="../assets/css/theme.min.css">
+ <!-- Analytics Code -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M8S4MT3EYG"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+        dataLayer.push(arguments);
+    }
+    gtag("js", new Date());
+
+    gtag("config", "G-M8S4MT3EYG");
+</script>
+<script type="text/javascript">
+    (function (c, l, a, r, i, t, y) {
+        c[a] =
+            c[a] ||
+            function () {
+                (c[a].q = c[a].q || []).push(arguments);
+            };
+        t = l.createElement(r);
+        t.async = 1;
+        t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0];
+        y.parentNode.insertBefore(t, y);
+    })(window, document, "clarity", "script", "mzh5eyaatk");
+</script>
+<!-- Affiliate tracking script -->
+<script>window.lemonSqueezyAffiliateConfig = { store: "codescandy" };</script>
+<script src="https://lmsqueezy.com/affiliate.js" defer></script>
+		<title>TailwindCSS Typography - eCommerce HTML Template - FreshCart</title>
+	</head>
+	<body>
+		<main class="docs-main-wrapper">
+			<!-- Docs navbar -->
+<header>
+	<nav class="navbar lg:flex lg:justify-between lg:flex-wrap shadow w-full fixed navbar-default z-40 bg-white">
+		<div class="container-fluid mx-auto w-full xl:px-4 lg:px-0 flex items-center">
+			<a href="../index.html"><img src="../assets/images/logo/freshcart-logo.svg" alt /></a>
+
+			<ul class="navbar-nav ml-auto flex-row items-center flex">
+				<li class="nav-item hidden md:block mr-4">
+					<a class="nav-link !border-b-0" href="typography.html#!">
+						<div class="flex items-center gap-2">
+							<span>
+								<svg
+									xmlns="http://www.w3.org/2000/svg"
+									width="18"
+									height="18"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									class="icon icon-tabler icons-tabler-outline icon-tabler-device-desktop"
+								>
+									<path stroke="none" d="M0 0h24v24H0z" fill="none" />
+									<path d="M3 5a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-10z" />
+									<path d="M7 20h10" />
+									<path d="M9 16v4" />
+									<path d="M15 16v4" />
+								</svg>
+							</span>
+							<span>Live Preview</span>
+						</div>
+					</a>
+				</li>
+				<li class="nav-item">
+					<a
+						class="btn flex items-center gap-x-2 bg-green-600 text-white border-green-600 disabled:opacity-50 disabled:pointer-events-none hover:text-white hover:bg-green-700 hover:border-green-700 active:bg-green-700 active:border-green-700 focus:outline-none focus:ring-4 focus:ring-green-300"
+						href="https://codescandy.lemonsqueezy.com/buy/7b77d92f-acf6-4fdc-885b-00fa9a0786e4"
+						target="_blank"
+					>
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							width="16"
+							height="16"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							class="icon icon-tabler icons-tabler-outline icon-tabler-device-desktop"
+						>
+							<path stroke="none" d="M0 0h24v24H0z" fill="none" />
+							<path d="M3 5a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-10z" />
+							<path d="M7 20h10" />
+							<path d="M9 16v4" />
+							<path d="M15 16v4" />
+						</svg>
+						Buy now
+					</a>
+				</li>
+				<li class="nav-item lg:hidden">
+					<button class="navbar-toggler btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#docsSidebar">
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							class="icon icon-tabler icon-tabler-menu-2 text-gray-800"
+							width="24"
+							height="24"
+							viewBox="0 0 24 24"
+							stroke-width="1.5"
+							stroke="currentColor"
+							fill="none"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+							<path d="M4 6l16 0"></path>
+							<path d="M4 12l16 0"></path>
+							<path d="M4 18l16 0"></path>
+						</svg>
+					</button>
+				</li>
+			</ul>
+		</div>
+	</nav>
+</header>
+
+			<!-- left sidebar -->
+			<!-- Side navbar -->
+<aside class="docs-nav-sidebar">
+	<div class="docs-nav">
+		<div class="offcanvas-md offcanvas-left" id="docsSidebar" data-bs-scroll="true">
+			<div class="!pt-16 lg:!pt-0 items-center">
+				<ul class="navbar-nav flex-col" id="sidebarnav">
+					<li class="px-6 my-4">
+						<span class="text-gray-900 font-bold">Getting Started</span>
+					</li>
+					<li class="nav-item"><a href="index.html" class="nav-link">Introduction</a></li>
+					<li class="nav-item"><a href="environment-setup.html" class="nav-link">Environment setup</a></li>
+					<li class="nav-item"><a href="working-with-gulp.html" class="nav-link">Working with Gulp</a></li>
+					<li class="nav-item"><a href="tailwindcss.html" class="nav-link">TailwindCSS</a></li>
+					<li class="nav-item"><a href="compiled-files.html" class="nav-link">Compiled Files</a></li>
+					<li class="nav-item"><a href="file-structure.html" class="nav-link">File Structure</a></li>
+					<li class="nav-item"><a href="resources-assets.html" class="nav-link">Resources & assets</a></li>
+					<li class="nav-item"><a href="changelog.html" class="nav-link">Changelog</a></li>
+
+					<li>
+						<div class="border-b border-gray-300 my-4"></div>
+					</li>
+					<li class="px-6 my-4">
+						<span class="text-gray-900 font-bold">Foundation</span>
+					</li>
+					<li class="nav-item"><a href="typography.html" class="nav-link">Typography</a></li>
+					<li class="nav-item"><a href="colors.html" class="nav-link">Colors</a></li>
+					<li class="nav-item"><a href="grid.html" class="nav-link">Grid</a></li>
+					<li class="nav-item"><a href="shadows.html" class="nav-link">Shadows</a></li>
+
+					<li>
+						<div class="border-b border-gray-300 my-4"></div>
+					</li>
+					<li class="px-6 my-4">
+						<span class="text-gray-900 font-bold">Components</span>
+					</li>
+
+					<li class="nav-item"><a href="accordion.html" class="nav-link">Accordion</a></li>
+					<li class="nav-item"><a href="alerts.html" class="nav-link">Alerts</a></li>
+					<li class="nav-item"><a href="avatar.html" class="nav-link">Avatar</a></li>
+					<li class="nav-item"><a href="badge.html" class="nav-link">Badge</a></li>
+					<li class="nav-item"><a href="blockquote.html" class="nav-link">Blockquote</a></li>
+					<li class="nav-item"><a href="breadcrumb.html" class="nav-link">Breadcrumb</a></li>
+					<li class="nav-item"><a href="button.html" class="nav-link">Buttons</a></li>
+					<li class="nav-item"><a href="button-group.html" class="nav-link">Button group</a></li>
+					<li class="nav-item"><a href="https://freshcart-tailwind.codescandy.com/docs/card.html" class="nav-link">Card</a></li>
+
+					<li class="nav-item"><a href="collapse.html" class="nav-link">Collapse</a></li>
+					<li class="nav-item"><a href="dropdown.html" class="nav-link">Dropdowns</a></li>
+					<li class="nav-item">
+						<a href="forms.html" class="nav-link">Forms</a>
+					</li>
+					<li class="nav-item"><a href="list-group.html" class="nav-link">List group</a></li>
+					<li class="nav-item"><a href="modal.html" class="nav-link">Modal</a></li>
+					<li class="nav-item"><a href="nav-tabs.html" class="nav-link">Navs & tabs</a></li>
+					<li class="nav-item"><a href="offcanvas.html" class="nav-link">Offcanvas</a></li>
+					<li class="nav-item"><a href="pagination.html" class="nav-link">Pagination</a></li>
+
+					<li class="nav-item"><a href="popover.html" class="nav-link">Popover</a></li>
+					<li class="nav-item"><a href="progress.html" class="nav-link">Progress</a></li>
+
+					<li class="nav-item"><a href="spinners.html" class="nav-link">Spinners</a></li>
+					<li class="nav-item"><a href="table.html" class="nav-link">Tables</a></li>
+					<li class="nav-item"><a href="toast.html" class="nav-link">Toasts</a></li>
+					<li class="nav-item"><a href="tooltip.html" class="nav-link">Tooltips</a></li>
+				</ul>
+			</div>
+		</div>
+	</div>
+</aside>
+
+			<!-- Wrapper  -->
+			<div class="docs-wrapper">
+				<div class="docs-content">
+					<div class="container">
+						<div class="grid grid-cols-12">
+							<div class="2xl:col-start-2 2xl:col-end-11 lg:col-start-2 lg:col-end-12 col-span-12">
+								<div class="flex flex-col gap-2 mb-10">
+									<h1 class="font-bold text-lg lg:text-3xl">Tailwind CSS Typography</h1>
+									<p class="text-md text-gray-500">
+										The @tailwindcss/typography plugin adds a set of prose classes that can be used to quickly add sensible typographic styles to content blocks that come from sources like markdown or
+										a CMS database.
+									</p>
+								</div>
+							</div>
+
+							<div class="2xl:col-start-2 2xl:col-end-11 lg:col-start-2 lg:col-end-12 col-span-12">
+								<div class="flex flex-col mb-10">
+									<div class="mb-4">
+										<h2 class="text-lg">Headings</h2>
+										<p>
+											All HTML headings,
+											<code class="highlighter-rouge">&lt;h1&gt;</code>
+											through
+											<code class="highlighter-rouge">&lt;h6&gt;</code>
+											, are available.
+										</p>
+									</div>
+									<!-- Card -->
+									<div>
+										<ul class="nav nav-line-bottom !mb-4 border-b border-gray-300 pl-0 !overflow-x-hidden" id="pills-tab-headings" role="tablist">
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link active"
+													id="pills-headings-design-tab"
+													data-bs-toggle="pill"
+													href="typography.html#pills-headings-design"
+													role="tab"
+													aria-controls="pills-headings-design"
+													aria-selected="true"
+												>
+													Design
+												</a>
+											</li>
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link"
+													id="pills-headings-html-tab"
+													data-bs-toggle="pill"
+													href="typography.html#pills-headings-html"
+													role="tab"
+													aria-controls="pills-headings-html"
+													aria-selected="false"
+												>
+													HTML
+												</a>
+											</li>
+										</ul>
+										<!-- Tab content -->
+										<div class="tab-content" id="pills-tabContent-headings">
+											<div class="tab-pane tab-example-design fade show active" id="pills-headings-design" role="tabpanel" aria-labelledby="pills-headings-design-tab">
+												<table class="w-full max-w-full bg-transparent whitespace-nowrap">
+													<thead class="bg-gray-100">
+														<tr class="border-gray-300 border-b">
+															<th class="py-3 pl-6 text-left">Heading</th>
+															<th class="py-3 pl-6 text-left">Example</th>
+														</tr>
+													</thead>
+													<tbody>
+														<tr class="border-gray-300 border-b">
+															<td class="py-3 pl-6 text-left">
+																<p><code class="highlighter-rouge">&lt;h1&gt;&lt;/h1&gt;</code></p>
+															</td>
+															<td class="py-3 pl-6 text-left"><h1>h1 heading</h1></td>
+														</tr>
+														<tr class="border-gray-300 border-b">
+															<td class="py-3 pl-6 text-left">
+																<p><code class="highlighter-rouge">&lt;h2&gt;&lt;/h2&gt;</code></p>
+															</td>
+															<td class="py-3 pl-6 text-left"><h2>h2 heading</h2></td>
+														</tr>
+														<tr class="border-gray-300 border-b">
+															<td class="py-3 pl-6 text-left">
+																<p><code class="highlighter-rouge">&lt;h3&gt;&lt;/h3&gt;</code></p>
+															</td>
+															<td class="py-3 pl-6 text-left"><h3>h3 heading</h3></td>
+														</tr>
+														<tr class="border-gray-300 border-b">
+															<td class="py-3 pl-6 text-left">
+																<p><code class="highlighter-rouge">&lt;h4&gt;&lt;/h4&gt;</code></p>
+															</td>
+															<td class="py-3 pl-6 text-left"><h4>h4 heading</h4></td>
+														</tr>
+														<tr class="border-gray-300 border-b">
+															<td class="py-3 pl-6 text-left">
+																<p><code class="highlighter-rouge">&lt;h5&gt;&lt;/h5&gt;</code></p>
+															</td>
+															<td class="py-3 pl-6 text-left"><h5>h5 heading</h5></td>
+														</tr>
+														<tr class="border-gray-300 border-b">
+															<td class="py-3 pl-6 text-left">
+																<p><code class="highlighter-rouge">&lt;h6&gt;&lt;/h6&gt;</code></p>
+															</td>
+															<td class="py-3 pl-6 text-left"><h6>h6 heading</h6></td>
+														</tr>
+													</tbody>
+												</table>
+											</div>
+											<div class="tab-pane tab-example-html fade" id="pills-headings-html" role="tabpanel" aria-labelledby="pills-headings-html-tab">
+												<pre class="language-markup" tabindex="0"><code class="language-markup"><span class="token comment">&lt;!-- headings --&gt;</span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">&gt;</span></span>h1 heading<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">&gt;</span></span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span><span class="token punctuation">&gt;</span></span>h2 heading<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">&gt;</span></span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h3</span><span class="token punctuation">&gt;</span></span>h3 heading<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h3</span><span class="token punctuation">&gt;</span></span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h4</span><span class="token punctuation">&gt;</span></span>h4 heading<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h4</span><span class="token punctuation">&gt;</span></span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h5</span><span class="token punctuation">&gt;</span></span>h5 heading<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h5</span><span class="token punctuation">&gt;</span></span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h6</span><span class="token punctuation">&gt;</span></span>h6 heading<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h6</span><span class="token punctuation">&gt;</span></span></code></pre>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="flex flex-col mb-10">
+									<div class="mb-4">
+										<h2 class="text-lg">Text</h2>
+									</div>
+									<!-- Card -->
+									<div>
+										<ul class="nav nav-line-bottom !mb-4 border-b border-gray-300 pl-0 !overflow-x-hidden" id="pills-tab-text" role="tablist">
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link active"
+													id="pills-text-design-tab"
+													data-bs-toggle="pill"
+													href="typography.html#pills-text-design"
+													role="tab"
+													aria-controls="pills-text-design"
+													aria-selected="true"
+												>
+													Design
+												</a>
+											</li>
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link"
+													id="pills-text-html-tab"
+													data-bs-toggle="pill"
+													href="typography.html#pills-text-html"
+													role="tab"
+													aria-controls="pills-text-html"
+													aria-selected="false"
+												>
+													HTML
+												</a>
+											</li>
+										</ul>
+										<!-- Tab content -->
+										<div class="tab-content" id="pills-tabContent-text">
+											<div class="tab-pane tab-example-design fade show active" id="pills-text-design" role="tabpanel" aria-labelledby="pills-text-design-tab">
+												<div class="flex flex-col gap-8">
+													<div>
+														<span class="mb-2 block">default</span>
+														<p>The quick brown fox jumps over the lazy dog.</p>
+													</div>
+													<div>
+														<span class="mb-2 block">italic</span>
+														<p class="italic">The quick brown fox jumps over the lazy dog.</p>
+													</div>
+													<div>
+														<span class="mb-2 block">underline</span>
+														<p class="underline">The quick brown fox jumps over the lazy dog.</p>
+													</div>
+													<div>
+														<span class="mb-2 block">overline</span>
+														<p class="overline">The quick brown fox jumps over the lazy dog.</p>
+													</div>
+													<div>
+														<span class="mb-2 block">line-through</span>
+														<p class="line-through">The quick brown fox jumps over the lazy dog.</p>
+													</div>
+												</div>
+											</div>
+											<div class="tab-pane tab-example-html fade" id="pills-text-html" role="tabpanel" aria-labelledby="pills-text-html-tab">
+												<pre
+													class="language-markup"
+													tabindex="0"
+												><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>span</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span> mb23 block<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>default<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>span</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">&gt;</span></span>The quick brown fox jumps over the lazy dog.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>span</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span> mb23 block<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>italic<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>span</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>italic<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>The quick brown fox jumps over the lazy dog.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>span</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span> mb23 block<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>underline<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>span</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>underline<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>The quick brown fox jumps over the lazy dog.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>span</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span> mb23 block<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>overline<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>span</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>overline<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>The quick brown fox jumps over the lazy dog.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>span</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span> mb23 block<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>line-through<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>span</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>line-through<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>The quick brown fox jumps over the lazy dog.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span></code></pre>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="flex flex-col mb-10">
+									<div class="mb-4">
+										<h2 class="text-lg">Font weight</h2>
+									</div>
+									<!-- Card -->
+									<div>
+										<ul class="nav nav-line-bottom !mb-4 border-b border-gray-300 pl-0 !overflow-x-hidden" id="pills-tab-weight" role="tablist">
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link active"
+													id="pills-weight-design-tab"
+													data-bs-toggle="pill"
+													href="typography.html#pills-weight-design"
+													role="tab"
+													aria-controls="pills-weight-design"
+													aria-selected="true"
+												>
+													Design
+												</a>
+											</li>
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link"
+													id="pills-weight-html-tab"
+													data-bs-toggle="pill"
+													href="typography.html#pills-weight-html"
+													role="tab"
+													aria-controls="pills-weight-html"
+													aria-selected="false"
+												>
+													HTML
+												</a>
+											</li>
+										</ul>
+										<!-- Tab content -->
+										<div class="tab-content" id="pills-tabContent-weight">
+											<div class="tab-pane tab-example-design fade show active" id="pills-weight-design" role="tabpanel" aria-labelledby="pills-weight-design-tab">
+												<div class="flex flex-col gap-8">
+													<div>
+														<span class="mb-2 block">font-light</span>
+														<p class="font-light text-gray-900">The quick brown fox jumps over the lazy dog.</p>
+													</div>
+													<div>
+														<span class="mb-2 block">font-normal</span>
+														<p class="font-normal text-gray-900">The quick brown fox jumps over the lazy dog.</p>
+													</div>
+													<div>
+														<span class="mb-2 block">font-medium</span>
+														<p class="font-medium text-gray-900">The quick brown fox jumps over the lazy dog.</p>
+													</div>
+													<div>
+														<span class="mb-2 block">font-semibold</span>
+														<p class="font-semibold text-gray-900">The quick brown fox jumps over the lazy dog.</p>
+													</div>
+													<div>
+														<span class="mb-2 block">font-bold</span>
+														<p class="font-bold text-gray-900">The quick brown fox jumps over the lazy dog.</p>
+													</div>
+												</div>
+											</div>
+											<div class="tab-pane tab-example-html fade" id="pills-weight-html" role="tabpanel" aria-labelledby="pills-weight-html-tab">
+												<pre
+													class="language-markup"
+													tabindex="0"
+												><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>span</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>mb-3<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>font-light<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>span</span><span class="token punctuation">&gt;</span></span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>font-light text-gray-900<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>The quick brown fox jumps over the lazy dog.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>span</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>mb-3<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>font-normal<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>span</span><span class="token punctuation">&gt;</span></span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>font-normal text-gray-900<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>The quick brown fox jumps over the lazy dog.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>span</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>mb-3<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>font-medium<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>span</span><span class="token punctuation">&gt;</span></span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>font-medium text-gray-900<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>The quick brown fox jumps over the lazy dog.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>span</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>mb-3<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>font-semibold<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>span</span><span class="token punctuation">&gt;</span></span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>font-semibold text-gray-900<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>The quick brown fox jumps over the lazy dog.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>span</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>mb-3<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>font-bold<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>span</span><span class="token punctuation">&gt;</span></span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>font-bold text-gray-900<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>The quick brown fox jumps over the lazy dog.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span></code></pre>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="flex flex-col mb-10">
+									<div class="mb-4">
+										<h2 class="text-lg">Lists</h2>
+									</div>
+									<!-- Card -->
+									<div>
+										<ul class="nav nav-line-bottom !mb-4 border-b border-gray-300 pl-0 !overflow-x-hidden" id="pills-tab-lists" role="tablist">
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link active"
+													id="pills-lists-design-tab"
+													data-bs-toggle="pill"
+													href="typography.html#pills-lists-design"
+													role="tab"
+													aria-controls="pills-lists-design"
+													aria-selected="true"
+												>
+													Design
+												</a>
+											</li>
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link"
+													id="pills-lists-html-tab"
+													data-bs-toggle="pill"
+													href="typography.html#pills-lists-html"
+													role="tab"
+													aria-controls="pills-lists-html"
+													aria-selected="false"
+												>
+													HTML
+												</a>
+											</li>
+										</ul>
+										<!-- Tab content -->
+										<div class="tab-content" id="pills-tabContent-lists">
+											<div class="tab-pane tab-example-design fade show active" id="pills-lists-design" role="tabpanel" aria-labelledby="pills-lists-design-tab">
+												<div class="flex flex-col gap-8">
+													<div>
+														<div class="mb-6">
+															<h4 class="mb-2 block text-base">List Disc</h4>
+															<ul class="list-disc list-inside">
+																<li>Now this is a story all about how, my life got flipped turned upside down</li>
+																<li>And I like to take a minute and sit right here</li>
+																<li>I'll tell you how I became the prince of a town called Bel-Air{' '}</li>
+															</ul>
+														</div>
+														<div class="mb-6">
+															<h4 class="mb-2 block text-base">List Decimal</h4>
+
+															<ul class="list-decimal list-inside">
+																<li>Now this is a story all about how, my life got flipped turned upside down</li>
+																<li>And I like to take a minute and sit right here</li>
+																<li>I'll tell you how I became the prince of a town called Bel-Air{' '}</li>
+															</ul>
+														</div>
+														<div>
+															<h4 class="mb-2 block text-base">List none</h4>
+
+															<ul class="list-none list-inside">
+																<li>Now this is a story all about how, my life got flipped turned upside down</li>
+																<li>And I like to take a minute and sit right here</li>
+																<li>I'll tell you how I became the prince of a town called Bel-Air{' '}</li>
+															</ul>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="tab-pane tab-example-html fade" id="pills-lists-html" role="tabpanel" aria-labelledby="pills-lists-html-tab">
+												<pre
+													class="language-markup"
+													tabindex="0"
+												><code class="language-markup">	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>mb-6<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h4</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>mb-2 block text-base<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>List Disc<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h4</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ul</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>list-disc list-inside<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">&gt;</span></span>Now this is a story all about how, my life got flipped turned upside down<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">&gt;</span></span>And I like to take a minute and sit right here<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">&gt;</span></span>I'll tell you how I became the prince of a town called Bel-Air{' '}<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>ul</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>mb-6<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h4</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>mb-2 block text-base<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>List Decimal<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h4</span><span class="token punctuation">&gt;</span></span>
+
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ul</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>list-decimal list-inside<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">&gt;</span></span>Now this is a story all about how, my life got flipped turned upside down<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">&gt;</span></span>And I like to take a minute and sit right here<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">&gt;</span></span>I'll tell you how I became the prince of a town called Bel-Air{' '}<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>ul</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h4</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>mb-2 block text-base<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>List none<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h4</span><span class="token punctuation">&gt;</span></span>
+
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ul</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>list-none list-inside<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">&gt;</span></span>Now this is a story all about how, my life got flipped turned upside down<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">&gt;</span></span>And I like to take a minute and sit right here<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">&gt;</span></span>I'll tell you how I became the prince of a town called Bel-Air{' '}<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>ul</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+                        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span></code></pre>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="flex flex-col mb-10">
+									<div class="mb-4">
+										<h2 class="text-lg">Text Overflow</h2>
+									</div>
+									<!-- Card -->
+									<div>
+										<ul class="nav nav-line-bottom !mb-4 border-b border-gray-300 pl-0 !overflow-x-hidden" id="pills-tab-textoverflow" role="tablist">
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link active"
+													id="pills-textoverflow-design-tab"
+													data-bs-toggle="pill"
+													href="typography.html#pills-textoverflow-design"
+													role="tab"
+													aria-controls="pills-textoverflow-design"
+													aria-selected="true"
+												>
+													Design
+												</a>
+											</li>
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link"
+													id="pills-textoverflow-html-tab"
+													data-bs-toggle="pill"
+													href="typography.html#pills-textoverflow-html"
+													role="tab"
+													aria-controls="pills-textoverflow-html"
+													aria-selected="false"
+												>
+													HTML
+												</a>
+											</li>
+										</ul>
+										<!-- Tab content -->
+										<div class="tab-content" id="pills-tabContent-textoverflow">
+											<div class="tab-pane tab-example-design fade show active" id="pills-textoverflow-design" role="tabpanel" aria-labelledby="pills-textoverflow-design-tab">
+												<div class="max-w-sm p-8 border border-gray-300">
+													<div class="mb-8">
+														<span class="mb-3">Truncate</span>
+														<p class="truncate">
+															The longest word in any of the major English language dictionaries is
+															<span class="heading-text font-semibold bg-green-100">LoremipsumdolorsitMinusperspiciatispariaturtempordoloremqueIuremagnam?,</span>
+															a word that refers to a lung disease contracted from the inhalation of very fine silica particles, specifically from a volcano; medically, it is the same as silicosis.
+														</p>
+													</div>
+													<div class="mb-8">
+														<span class="mb-3">Ellipsis</span>
+														<p class="text-ellipsis overflow-hidden">
+															The text-overflow property specifies how overflowed content that is not displayed should be signaled to the user.
+															<span class="heading-text font-semibold bg-green-100">{' '} LoremipsumdolorsitMinusperspiciatispariaturtempordoloremqueIuremagnam?,{' '}</span>
+															a word that refers to a lung disease contracted from the inhalation of very fine silica particles, specifically from a volcano; medically, it is the same as silicosis.
+														</p>
+													</div>
+													<div>
+														<span class="mb-3">Ellipsis</span>
+														<p class="text-clip overflow-hidden">
+															The longest word in any of the major English language dictionaries is
+															<span class="heading-text font-semibold bg-green-100">{' '} LoremipsumdolorsitMinusperspiciatispariaturtempordoloremqueIuremagnam?,{' '}</span>
+															a word that refers to a lung disease contracted from the inhalation of very fine silica particles, specifically from a volcano; medically, it is the same as silicosis.
+														</p>
+													</div>
+												</div>
+											</div>
+											<div class="tab-pane tab-example-html fade" id="pills-textoverflow-html" role="tabpanel" aria-labelledby="pills-textoverflow-html-tab">
+												<pre
+													class="language-markup"
+													tabindex="0"
+												><code class="language-markup">	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>max-w-sm p-8 border border-gray-300<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>mb-8<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+		<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>span</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>mb-3<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Truncate<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>span</span><span class="token punctuation">&gt;</span></span>
+		<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>truncate<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+			The longest word in any of the major English language dictionaries is
+			<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>span</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>heading-text font-semibold bg-green-100<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>LoremipsumdolorsitMinusperspiciatispariaturtempordoloremqueIuremagnam?,<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>span</span><span class="token punctuation">&gt;</span></span>
+			a word that refers to a lung disease contracted from the inhalation of very fine silica particles, specifically from a volcano; medically, it is the same as silicosis.
+		<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>mb-8<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+		<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>span</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>mb-3<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Ellipsis<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>span</span><span class="token punctuation">&gt;</span></span>
+		<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>text-ellipsis overflow-hidden<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+			The longest word in any of the major English language dictionaries is
+			<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>span</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>heading-text font-semibold bg-green-100<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>{' '} LoremipsumdolorsitMinusperspiciatispariaturtempordoloremqueIuremagnam?,{' '}<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>span</span><span class="token punctuation">&gt;</span></span>
+			a word that refers to a lung disease contracted from the inhalation of very fine silica particles, specifically from a volcano; medically, it is the same as silicosis.
+		<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">&gt;</span></span>
+		<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>span</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>mb-3<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Ellipsis<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>span</span><span class="token punctuation">&gt;</span></span>
+		<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>text-clip overflow-hidden<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+			The longest word in any of the major English language dictionaries is
+			<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>span</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>heading-text font-semibold bg-green-100<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>{' '} LoremipsumdolorsitMinusperspiciatispariaturtempordoloremqueIuremagnam?,{' '}<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>span</span><span class="token punctuation">&gt;</span></span>
+			a word that refers to a lung disease contracted from the inhalation of very fine silica particles, specifically from a volcano; medically, it is the same as silicosis.
+		<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">&gt;</span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span></code></pre>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</main>
+
+		<!-- Libs JS -->
+<script src="../assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/libs/simplebar/dist/simplebar.min.js"></script>
+
+<!-- Theme JS -->
+
+<script src="../assets/js/theme.min.js"></script>
+
+
+		<script src="../assets/libs/prismjs/prism.js"></script>
+		<script src="../assets/libs/prismjs/plugins/toolbar/prism-toolbar.min.js"></script>
+		<script src="../assets/libs/prismjs/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+		<script src="../assets/js/vendors/sidebar-menu.js"></script>
+	</body>
+</html>

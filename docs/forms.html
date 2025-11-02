@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			name="description"
+			content="TailwindCSS Forms offer a variety of input styles for efficient user data collection and submission.
+		"
+		/>
+		<meta name="keywords" content="" />
+		<meta name="author" content="Codescandy" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link href="../assets/libs/prismjs/themes/prism-okaidia.min.css" rel="stylesheet" />
+		<link rel="shortcut icon" type="image/x-icon" href="../assets/images/favicon/favicon.ico" />
+
+<!-- Libs CSS -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.46.0/tabler-icons.min.css" />
+<link rel="stylesheet" href="../assets/libs/simplebar/dist/simplebar.min.css" />
+
+<!-- Theme CSS -->
+<link rel="stylesheet" href="../assets/css/theme.min.css">
+ <!-- Analytics Code -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M8S4MT3EYG"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+        dataLayer.push(arguments);
+    }
+    gtag("js", new Date());
+
+    gtag("config", "G-M8S4MT3EYG");
+</script>
+<script type="text/javascript">
+    (function (c, l, a, r, i, t, y) {
+        c[a] =
+            c[a] ||
+            function () {
+                (c[a].q = c[a].q || []).push(arguments);
+            };
+        t = l.createElement(r);
+        t.async = 1;
+        t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0];
+        y.parentNode.insertBefore(t, y);
+    })(window, document, "clarity", "script", "mzh5eyaatk");
+</script>
+<!-- Affiliate tracking script -->
+<script>window.lemonSqueezyAffiliateConfig = { store: "codescandy" };</script>
+<script src="https://lmsqueezy.com/affiliate.js" defer></script>
+		<title>TailwindCSS Forms - eCommerce HTML Template - FreshCart</title>
+	</head>
+	<body>
+		<main class="docs-main-wrapper">
+			<!-- Docs navbar -->
+<header>
+	<nav class="navbar lg:flex lg:justify-between lg:flex-wrap shadow w-full fixed navbar-default z-40 bg-white">
+		<div class="container-fluid mx-auto w-full xl:px-4 lg:px-0 flex items-center">
+			<a href="../index.html"><img src="../assets/images/logo/freshcart-logo.svg" alt /></a>
+
+			<ul class="navbar-nav ml-auto flex-row items-center flex">
+				<li class="nav-item hidden md:block mr-4">
+					<a class="nav-link !border-b-0" href="forms.html#!">
+						<div class="flex items-center gap-2">
+							<span>
+								<svg
+									xmlns="http://www.w3.org/2000/svg"
+									width="18"
+									height="18"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									class="icon icon-tabler icons-tabler-outline icon-tabler-device-desktop"
+								>
+									<path stroke="none" d="M0 0h24v24H0z" fill="none" />
+									<path d="M3 5a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-10z" />
+									<path d="M7 20h10" />
+									<path d="M9 16v4" />
+									<path d="M15 16v4" />
+								</svg>
+							</span>
+							<span>Live Preview</span>
+						</div>
+					</a>
+				</li>
+				<li class="nav-item">
+					<a
+						class="btn flex items-center gap-x-2 bg-green-600 text-white border-green-600 disabled:opacity-50 disabled:pointer-events-none hover:text-white hover:bg-green-700 hover:border-green-700 active:bg-green-700 active:border-green-700 focus:outline-none focus:ring-4 focus:ring-green-300"
+						href="https://codescandy.lemonsqueezy.com/buy/7b77d92f-acf6-4fdc-885b-00fa9a0786e4"
+						target="_blank"
+					>
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							width="16"
+							height="16"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							class="icon icon-tabler icons-tabler-outline icon-tabler-device-desktop"
+						>
+							<path stroke="none" d="M0 0h24v24H0z" fill="none" />
+							<path d="M3 5a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-10z" />
+							<path d="M7 20h10" />
+							<path d="M9 16v4" />
+							<path d="M15 16v4" />
+						</svg>
+						Buy now
+					</a>
+				</li>
+				<li class="nav-item lg:hidden">
+					<button class="navbar-toggler btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#docsSidebar">
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							class="icon icon-tabler icon-tabler-menu-2 text-gray-800"
+							width="24"
+							height="24"
+							viewBox="0 0 24 24"
+							stroke-width="1.5"
+							stroke="currentColor"
+							fill="none"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+							<path d="M4 6l16 0"></path>
+							<path d="M4 12l16 0"></path>
+							<path d="M4 18l16 0"></path>
+						</svg>
+					</button>
+				</li>
+			</ul>
+		</div>
+	</nav>
+</header>
+
+			<!-- left sidebar -->
+			<!-- Side navbar -->
+<aside class="docs-nav-sidebar">
+	<div class="docs-nav">
+		<div class="offcanvas-md offcanvas-left" id="docsSidebar" data-bs-scroll="true">
+			<div class="!pt-16 lg:!pt-0 items-center">
+				<ul class="navbar-nav flex-col" id="sidebarnav">
+					<li class="px-6 my-4">
+						<span class="text-gray-900 font-bold">Getting Started</span>
+					</li>
+					<li class="nav-item"><a href="index.html" class="nav-link">Introduction</a></li>
+					<li class="nav-item"><a href="environment-setup.html" class="nav-link">Environment setup</a></li>
+					<li class="nav-item"><a href="working-with-gulp.html" class="nav-link">Working with Gulp</a></li>
+					<li class="nav-item"><a href="tailwindcss.html" class="nav-link">TailwindCSS</a></li>
+					<li class="nav-item"><a href="compiled-files.html" class="nav-link">Compiled Files</a></li>
+					<li class="nav-item"><a href="file-structure.html" class="nav-link">File Structure</a></li>
+					<li class="nav-item"><a href="resources-assets.html" class="nav-link">Resources & assets</a></li>
+					<li class="nav-item"><a href="changelog.html" class="nav-link">Changelog</a></li>
+
+					<li>
+						<div class="border-b border-gray-300 my-4"></div>
+					</li>
+					<li class="px-6 my-4">
+						<span class="text-gray-900 font-bold">Foundation</span>
+					</li>
+					<li class="nav-item"><a href="typography.html" class="nav-link">Typography</a></li>
+					<li class="nav-item"><a href="colors.html" class="nav-link">Colors</a></li>
+					<li class="nav-item"><a href="grid.html" class="nav-link">Grid</a></li>
+					<li class="nav-item"><a href="shadows.html" class="nav-link">Shadows</a></li>
+
+					<li>
+						<div class="border-b border-gray-300 my-4"></div>
+					</li>
+					<li class="px-6 my-4">
+						<span class="text-gray-900 font-bold">Components</span>
+					</li>
+
+					<li class="nav-item"><a href="accordion.html" class="nav-link">Accordion</a></li>
+					<li class="nav-item"><a href="alerts.html" class="nav-link">Alerts</a></li>
+					<li class="nav-item"><a href="avatar.html" class="nav-link">Avatar</a></li>
+					<li class="nav-item"><a href="badge.html" class="nav-link">Badge</a></li>
+					<li class="nav-item"><a href="blockquote.html" class="nav-link">Blockquote</a></li>
+					<li class="nav-item"><a href="breadcrumb.html" class="nav-link">Breadcrumb</a></li>
+					<li class="nav-item"><a href="button.html" class="nav-link">Buttons</a></li>
+					<li class="nav-item"><a href="button-group.html" class="nav-link">Button group</a></li>
+					<li class="nav-item"><a href="https://freshcart-tailwind.codescandy.com/docs/card.html" class="nav-link">Card</a></li>
+
+					<li class="nav-item"><a href="collapse.html" class="nav-link">Collapse</a></li>
+					<li class="nav-item"><a href="dropdown.html" class="nav-link">Dropdowns</a></li>
+					<li class="nav-item">
+						<a href="forms.html" class="nav-link">Forms</a>
+					</li>
+					<li class="nav-item"><a href="list-group.html" class="nav-link">List group</a></li>
+					<li class="nav-item"><a href="modal.html" class="nav-link">Modal</a></li>
+					<li class="nav-item"><a href="nav-tabs.html" class="nav-link">Navs & tabs</a></li>
+					<li class="nav-item"><a href="offcanvas.html" class="nav-link">Offcanvas</a></li>
+					<li class="nav-item"><a href="pagination.html" class="nav-link">Pagination</a></li>
+
+					<li class="nav-item"><a href="popover.html" class="nav-link">Popover</a></li>
+					<li class="nav-item"><a href="progress.html" class="nav-link">Progress</a></li>
+
+					<li class="nav-item"><a href="spinners.html" class="nav-link">Spinners</a></li>
+					<li class="nav-item"><a href="table.html" class="nav-link">Tables</a></li>
+					<li class="nav-item"><a href="toast.html" class="nav-link">Toasts</a></li>
+					<li class="nav-item"><a href="tooltip.html" class="nav-link">Tooltips</a></li>
+				</ul>
+			</div>
+		</div>
+	</div>
+</aside>
+
+			<!-- Wrapper  -->
+			<div class="docs-wrapper">
+				<div class="docs-content">
+					<div class="container">
+						<div class="grid grid-cols-12">
+							<div class="2xl:col-start-2 2xl:col-end-11 lg:col-start-2 lg:col-end-12 col-span-12">
+								<div class="flex flex-col gap-2 mb-10">
+									<h1 class="font-bold text-lg lg:text-3xl">Tailwind CSS Forms</h1>
+									<p class="text-md text-gray-800">Examples and usage guidelines for form control styles, layout options, and custom components for creating a wide variety of forms.</p>
+								</div>
+							</div>
+
+							<div class="2xl:col-start-2 2xl:col-end-11 lg:col-start-2 lg:col-end-12 col-span-12">
+								<div class="flex flex-col mb-10">
+									<div class="mb-4">
+										<h2 class="text-lg">Form Control</h2>
+										<p>
+											Textual form controls—like
+											<code class="text-red-600">&lt;input&gt;</code>
+											s,
+											<code class="text-red-600">&lt;select&gt;</code>
+											s, and
+											<code class="text-red-600">&lt;textarea&gt;</code>
+											s—are styled with the
+											<code class="text-red-600">.form-control</code>
+											class. Included are styles for general appearance, focus state, sizing, and more.
+										</p>
+									</div>
+									<!-- Card -->
+									<div>
+										<ul class="nav nav-line-bottom !mb-4 border-b border-gray-300 pl-0 !overflow-x-hidden" id="pills-tab-basicForm" role="tablist">
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link active"
+													id="pills-basicForm-design-tab"
+													data-bs-toggle="pill"
+													href="forms.html#pills-basicForm-design"
+													role="tab"
+													aria-controls="pills-basicForm-design"
+													aria-selected="true"
+												>
+													Design
+												</a>
+											</li>
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link"
+													id="pills-basicForm-html-tab"
+													data-bs-toggle="pill"
+													href="forms.html#pills-basicForm-html"
+													role="tab"
+													aria-controls="pills-basicForm-html"
+													aria-selected="false"
+												>
+													HTML
+												</a>
+											</li>
+										</ul>
+										<!-- Tab content -->
+										<div class="tab-content" id="pills-tabContent-basicForm">
+											<div class="tab-pane tab-example-design fade show active" id="pills-basicForm-design" role="tabpanel" aria-labelledby="pills-basicForm-design-tab">
+												<input
+													type="text"
+													placeholder="This is placeholder"
+													class="border border-gray-300 text-gray-900 rounded-lg focus:shadow-[0_0_0_.25rem_rgba(10,173,10,.25)] focus:ring-green-600 focus:ring-0 focus:border-green-600 block p-2 px-3 disabled:opacity-50 disabled:pointer-events-none w-full text-base"
+												/>
+											</div>
+											<div class="tab-pane tab-example-html fade" id="pills-basicForm-html" role="tabpanel" aria-labelledby="pills-basicForm-html-tab">
+												<pre class="language-markup" tabindex="0"><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span>
+ <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>text<span class="token punctuation">"</span></span>
+ <span class="token attr-name">placeholder</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>This is placeholder<span class="token punctuation">"</span></span>
+ <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>border border-gray-300 text-gray-900 rounded-lg focus:shadow-[0_0_0_.25rem_rgba(10,173,10,.25)] focus:ring-green-600 focus:ring-0 focus:border-green-600 block p-2 px-3 disabled:opacity-50 disabled:pointer-events-none w-full text-base<span class="token punctuation">"</span></span>
+ <span class="token punctuation">/&gt;</span></span></code></pre>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="flex flex-col mb-10">
+									<div class="mb-4">
+										<h2 class="text-lg">Label</h2>
+										<p>Basic input example with label.</p>
+									</div>
+									<!-- Card -->
+									<div>
+										<ul class="nav nav-line-bottom !mb-4 border-b border-gray-300 pl-0 !overflow-x-hidden" id="pills-tab-formLabel" role="tablist">
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link active"
+													id="pills-formLabel-design-tab"
+													data-bs-toggle="pill"
+													href="forms.html#pills-formLabel-design"
+													role="tab"
+													aria-controls="pills-formLabel-design"
+													aria-selected="true"
+												>
+													Design
+												</a>
+											</li>
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link"
+													id="pills-formLabel-html-tab"
+													data-bs-toggle="pill"
+													href="forms.html#pills-formLabel-html"
+													role="tab"
+													aria-controls="pills-formLabel-html"
+													aria-selected="false"
+												>
+													HTML
+												</a>
+											</li>
+										</ul>
+										<!-- Tab content -->
+										<div class="tab-content" id="pills-tabContent-formLabel">
+											<div class="tab-pane tab-example-design fade show active" id="pills-formLabel-design" role="tabpanel" aria-labelledby="pills-formLabel-design-tab">
+												<label for="withLabel" class="inline-block text-gray-800 font-medium mb-2">Email</label>
+												<input
+													type="email"
+													id="withLabel"
+													class="border border-gray-300 text-gray-900 rounded-lg focus:shadow-[0_0_0_.25rem_rgba(10,173,10,.25)] focus:ring-green-600 focus:ring-0 focus:border-green-600 block p-2 px-3 disabled:opacity-50 disabled:pointer-events-none w-full text-base"
+													placeholder="Email"
+												/>
+											</div>
+											<div class="tab-pane tab-example-html fade" id="pills-formLabel-html" role="tabpanel" aria-labelledby="pills-formLabel-html-tab">
+												<pre
+													class="language-markup"
+													tabindex="0"
+												><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>label</span> <span class="token attr-name">for</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>withLabel<span class="token punctuation">"</span></span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>inline-block text-gray-800 font-medium mb-2<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Email<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>label</span><span class="token punctuation">&gt;</span></span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span>
+ <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>email<span class="token punctuation">"</span></span>
+ <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>withLabel<span class="token punctuation">"</span></span>
+ <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>border border-gray-300 text-gray-900 rounded-lg focus:shadow-[0_0_0_.25rem_rgba(10,173,10,.25)] focus:ring-green-600 focus:ring-0 focus:border-green-600 block p-2 px-3 disabled:opacity-50 disabled:pointer-events-none w-full text-base<span class="token punctuation">"</span></span>
+ <span class="token attr-name">placeholder</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Email<span class="token punctuation">"</span></span>
+ <span class="token punctuation">/&gt;</span></span></code></pre>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="flex flex-col mb-10">
+									<div class="mb-4">
+										<h2 class="text-lg">Textarea</h2>
+									</div>
+									<!-- Card -->
+									<div>
+										<ul class="nav nav-line-bottom !mb-4 border-b border-gray-300 pl-0 !overflow-x-hidden" id="pills-tab-textarea" role="tablist">
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link active"
+													id="pills-textarea-design-tab"
+													data-bs-toggle="pill"
+													href="forms.html#pills-textarea-design"
+													role="tab"
+													aria-controls="pills-textarea-design"
+													aria-selected="true"
+												>
+													Design
+												</a>
+											</li>
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link"
+													id="pills-textarea-html-tab"
+													data-bs-toggle="pill"
+													href="forms.html#pills-textarea-html"
+													role="tab"
+													aria-controls="pills-textarea-html"
+													aria-selected="false"
+												>
+													HTML
+												</a>
+											</li>
+										</ul>
+										<!-- Tab content -->
+										<div class="tab-content" id="pills-tabContent-textarea">
+											<div class="tab-pane tab-example-design fade show active" id="pills-textarea-design" role="tabpanel" aria-labelledby="pills-textarea-design-tab">
+												<textarea
+													rows="4"
+													class="border border-gray-300 text-gray-900 rounded-lg focus:shadow-[0_0_0_.25rem_rgba(10,173,10,.25)] focus:ring-green-600 focus:ring-0 focus:border-green-600 block p-2 px-3 disabled:opacity-50 disabled:pointer-events-none w-full text-base"
+													placeholder="Hello World"
+												></textarea>
+											</div>
+											<div class="tab-pane tab-example-html fade" id="pills-textarea-html" role="tabpanel" aria-labelledby="pills-textarea-html-tab">
+												<pre
+													class="language-markup"
+													tabindex="0"
+												><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>textarea</span>
+<span class="token attr-name">rows</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>4<span class="token punctuation">"</span></span>
+<span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>border border-gray-300 text-gray-900 rounded-lg focus:shadow-[0_0_0_.25rem_rgba(10,173,10,.25)] focus:ring-green-600 focus:ring-0 focus:border-green-600 block p-2 px-3 disabled:opacity-50 disabled:pointer-events-none w-full text-base<span class="token punctuation">"</span></span>
+<span class="token attr-name">placeholder</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Hello World<span class="token punctuation">"</span></span>
+<span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>textarea</span><span class="token punctuation">&gt;</span></span></code></pre>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="flex flex-col mb-10">
+									<div class="mb-4">
+										<h2 class="text-lg">Sizing</h2>
+									</div>
+									<!-- Card -->
+									<div>
+										<ul class="nav nav-line-bottom !mb-4 border-b border-gray-300 pl-0 !overflow-x-hidden" id="pills-tab-inputSizes" role="tablist">
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link active"
+													id="pills-inputSizes-design-tab"
+													data-bs-toggle="pill"
+													href="forms.html#pills-inputSizes-design"
+													role="tab"
+													aria-controls="pills-inputSizes-design"
+													aria-selected="true"
+												>
+													Design
+												</a>
+											</li>
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link"
+													id="pills-inputSizes-html-tab"
+													data-bs-toggle="pill"
+													href="forms.html#pills-inputSizes-html"
+													role="tab"
+													aria-controls="pills-inputSizes-html"
+													aria-selected="false"
+												>
+													HTML
+												</a>
+											</li>
+										</ul>
+										<!-- Tab content -->
+										<div class="tab-content" id="pills-tabContent-inputSizes">
+											<div class="tab-pane tab-example-design fade show active" id="pills-inputSizes-design" role="tabpanel" aria-labelledby="pills-inputSizes-design-tab">
+												<div class="space-y-3">
+													<input
+														type="text"
+														class="border border-gray-300 text-gray-900 rounded-lg focus:shadow-[0_0_0_.25rem_rgba(10,173,10,.25)] focus:ring-green-600 focus:ring-0 focus:border-green-600 block p-1 px-2 disabled:opacity-50 disabled:pointer-events-none w-full text-base"
+														placeholder="text-sm size"
+													/>
+													<input
+														type="text"
+														class="border border-gray-300 text-gray-900 rounded-lg focus:shadow-[0_0_0_.25rem_rgba(10,173,10,.25)] focus:ring-green-600 focus:ring-0 focus:border-green-600 block p-2 px-3 disabled:opacity-50 disabled:pointer-events-none w-full text-base"
+														placeholder="Default size"
+													/>
+													<input
+														type="text"
+														class="border border-gray-300 text-gray-900 rounded-lg focus:shadow-[0_0_0_.25rem_rgba(10,173,10,.25)] focus:ring-green-600 focus:ring-0 focus:border-green-600 block p-3 px-5 disabled:opacity-50 disabled:pointer-events-none w-full text-base"
+														placeholder="Large size"
+													/>
+												</div>
+											</div>
+											<div class="tab-pane tab-example-html fade" id="pills-inputSizes-html" role="tabpanel" aria-labelledby="pills-inputSizes-html-tab">
+												<pre class="language-markup" tabindex="0"><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span>
+<span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>text<span class="token punctuation">"</span></span>
+<span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>border border-gray-300 text-gray-900 rounded-lg focus:shadow-[0_0_0_.25rem_rgba(10,173,10,.25)] focus:ring-green-600 focus:ring-0 focus:border-green-600 block p-1 px-2 disabled:opacity-50 disabled:pointer-events-none w-full text-base<span class="token punctuation">"</span></span>
+<span class="token attr-name">placeholder</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Small size<span class="token punctuation">"</span></span>
+<span class="token punctuation">/&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span>
+<span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>text<span class="token punctuation">"</span></span>
+<span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>border border-gray-300 text-gray-900 rounded-lg focus:shadow-[0_0_0_.25rem_rgba(10,173,10,.25)] focus:ring-green-600 focus:ring-0 focus:border-green-600 block p-2 px-3 disabled:opacity-50 disabled:pointer-events-none w-full text-base<span class="token punctuation">"</span></span>
+<span class="token attr-name">placeholder</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Default size<span class="token punctuation">"</span></span>
+<span class="token punctuation">/&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span>
+<span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>text<span class="token punctuation">"</span></span>
+<span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>border border-gray-300 text-gray-900 rounded-lg focus:shadow-[0_0_0_.25rem_rgba(10,173,10,.25)] focus:ring-green-600 focus:ring-0 focus:border-green-600 block p-3 px-5 disabled:opacity-50 disabled:pointer-events-none w-full text-base<span class="token punctuation">"</span></span>
+<span class="token attr-name">placeholder</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Large size<span class="token punctuation">"</span></span>
+<span class="token punctuation">/&gt;</span></span></code></pre>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="flex flex-col mb-10">
+									<div class="mb-4">
+										<h2 class="text-lg">Select</h2>
+										<p>
+											Customize the native
+											<code class="text-red-600">&lt;select&gt;</code>
+											with custom CSS that changes the element’s initial appearance.
+										</p>
+									</div>
+									<!-- Card -->
+									<div>
+										<ul class="nav nav-line-bottom !mb-4 border-b border-gray-300 pl-0 !overflow-x-hidden" id="pills-tab-selectInput" role="tablist">
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link active"
+													id="pills-selectInput-design-tab"
+													data-bs-toggle="pill"
+													href="forms.html#pills-selectInput-design"
+													role="tab"
+													aria-controls="pills-selectInput-design"
+													aria-selected="true"
+												>
+													Design
+												</a>
+											</li>
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link"
+													id="pills-selectInput-html-tab"
+													data-bs-toggle="pill"
+													href="forms.html#pills-selectInput-html"
+													role="tab"
+													aria-controls="pills-selectInput-html"
+													aria-selected="false"
+												>
+													HTML
+												</a>
+											</li>
+										</ul>
+										<!-- Tab content -->
+										<div class="tab-content" id="pills-tabContent-selectInput">
+											<div class="tab-pane tab-example-design fade show active" id="pills-selectInput-design" role="tabpanel" aria-labelledby="pills-selectInput-design-tab">
+												<select class="text-base py-2 block w-full border-gray-300 rounded-lg focus:border-green-600 focus:ring-green-600 disabled:opacity-50 disabled:pointer-events-none">
+													<option selected>Open this select menu</option>
+													<option>1</option>
+													<option>2</option>
+													<option>3</option>
+												</select>
+											</div>
+											<div class="tab-pane tab-example-html fade" id="pills-selectInput-html" role="tabpanel" aria-labelledby="pills-selectInput-html-tab">
+												<pre
+													class="language-markup"
+													tabindex="0"
+												><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>select</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>text-base py-2 block w-full border-gray-300 rounded-lg focus:border-green-600 focus:ring-green-600 disabled:opacity-50 disabled:pointer-events-none<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>option</span> <span class="token attr-name">selected</span><span class="token punctuation">&gt;</span></span>Open this select menu<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>option</span><span class="token punctuation">&gt;</span></span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>option</span><span class="token punctuation">&gt;</span></span>1<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>option</span><span class="token punctuation">&gt;</span></span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>option</span><span class="token punctuation">&gt;</span></span>2<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>option</span><span class="token punctuation">&gt;</span></span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>option</span><span class="token punctuation">&gt;</span></span>3<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>option</span><span class="token punctuation">&gt;</span></span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>select</span><span class="token punctuation">&gt;</span></span></code></pre>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="flex flex-col mb-10">
+									<div class="mb-4">
+										<h2 class="text-lg">Checks and radios</h2>
+										<p>Create consistent cross-browser and cross-device checkboxes and radios with our completely rewritten checks component.</p>
+									</div>
+									<!-- Card -->
+									<div class="mb-6">
+										<ul class="nav nav-line-bottom !mb-4 border-b border-gray-300 pl-0 !overflow-x-hidden" id="pills-tab-inputCheckbox" role="tablist">
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link active"
+													id="pills-inputCheckbox-design-tab"
+													data-bs-toggle="pill"
+													href="forms.html#pills-inputCheckbox-design"
+													role="tab"
+													aria-controls="pills-inputCheckbox-design"
+													aria-selected="true"
+												>
+													Design
+												</a>
+											</li>
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link"
+													id="pills-inputCheckbox-html-tab"
+													data-bs-toggle="pill"
+													href="forms.html#pills-inputCheckbox-html"
+													role="tab"
+													aria-controls="pills-inputCheckbox-html"
+													aria-selected="false"
+												>
+													HTML
+												</a>
+											</li>
+										</ul>
+										<!-- Tab content -->
+										<div class="tab-content" id="pills-tabContent-inputCheckbox">
+											<div class="tab-pane tab-example-design fade show active" id="pills-inputCheckbox-design" role="tabpanel" aria-labelledby="pills-inputCheckbox-design-tab">
+												<div class="space-y-1">
+													<div class="flex items-center">
+														<input type="checkbox" class="w-4 h-4 text-green-600 bg-white border-gray-300 rounded focus:ring-green-600 focus:outline-none focus:ring-2" id="default-checkbox" />
+														<label for="default-checkbox" class="text-gray-800 ms-3">Default checkbox</label>
+													</div>
+													<div class="flex items-center">
+														<input type="checkbox" class="w-4 h-4 text-green-600 bg-white border-gray-300 rounded focus:ring-green-600 focus:outline-none focus:ring-2" id="checked-checkbox" checked />
+														<label for="checked-checkbox" class="text-gray-800 ms-3">Checked checkbox</label>
+													</div>
+												</div>
+											</div>
+											<div class="tab-pane tab-example-html fade" id="pills-inputCheckbox-html" role="tabpanel" aria-labelledby="pills-inputCheckbox-html-tab">
+												<pre
+													class="language-markup"
+													tabindex="0"
+												><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>flex items-center<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>checkbox<span class="token punctuation">"</span></span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>w-4 h-4 text-green-600 bg-white border-gray-300 rounded focus:ring-green-600 focus:outline-none focus:ring-2<span class="token punctuation">"</span></span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>default-checkbox<span class="token punctuation">"</span></span> <span class="token punctuation">/&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>label</span> <span class="token attr-name">for</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>default-checkbox<span class="token punctuation">"</span></span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>text-gray-800 ms-3<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Default checkbox<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>label</span><span class="token punctuation">&gt;</span></span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>flex items-center<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>checkbox<span class="token punctuation">"</span></span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>w-4 h-4 text-green-600 bg-white border-gray-300 rounded focus:ring-green-600 focus:outline-none focus:ring-2<span class="token punctuation">"</span></span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>checked-checkbox<span class="token punctuation">"</span></span> <span class="token attr-name">checked</span> <span class="token punctuation">/&gt;</span></span>
+ <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>label</span> <span class="token attr-name">for</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>checked-checkbox<span class="token punctuation">"</span></span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>text-gray-800 ms-3<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Checked checkbox<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>label</span><span class="token punctuation">&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span></code></pre>
+											</div>
+										</div>
+									</div>
+									<div class="mb-6">
+										<ul class="nav nav-line-bottom !mb-4 border-b border-gray-300 pl-0 !overflow-x-hidden" id="pills-tab-inputRadio" role="tablist">
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link active"
+													id="pills-inputRadio-design-tab"
+													data-bs-toggle="pill"
+													href="forms.html#pills-inputRadio-design"
+													role="tab"
+													aria-controls="pills-inputRadio-design"
+													aria-selected="true"
+												>
+													Design
+												</a>
+											</li>
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link"
+													id="pills-inputRadio-html-tab"
+													data-bs-toggle="pill"
+													href="forms.html#pills-inputRadio-html"
+													role="tab"
+													aria-controls="pills-inputRadio-html"
+													aria-selected="false"
+												>
+													HTML
+												</a>
+											</li>
+										</ul>
+										<!-- Tab content -->
+										<div class="tab-content" id="pills-tabContent-inputRadio">
+											<div class="tab-pane tab-example-design fade show active" id="pills-inputRadio-design" role="tabpanel" aria-labelledby="pills-inputRadio-design-tab">
+												<div class="space-y-1">
+													<div class="flex items-center">
+														<input
+															type="radio"
+															name="default-radio"
+															class="w-4 h-4 text-green-600 bg-white border-gray-300 rounded-full focus:ring-green-600 focus:outline-none focus:ring-2"
+															id="default-radio"
+														/>
+														<label for="default-radio" class="text-gray-800 ms-3">Default radio</label>
+													</div>
+													<div class="flex items-center">
+														<input
+															type="radio"
+															name="default-radio"
+															class="w-4 h-4 text-green-600 bg-white border-gray-300 rounded-full focus:ring-green-600 focus:outline-none focus:ring-2"
+															id="checked-radio"
+															checked=""
+														/>
+														<label for="checked-radio" class="text-gray-800 ms-3">Checked radio</label>
+													</div>
+												</div>
+											</div>
+											<div class="tab-pane tab-example-html fade" id="pills-inputRadio-html" role="tabpanel" aria-labelledby="pills-inputRadio-html-tab">
+												<pre
+													class="language-markup"
+													tabindex="0"
+												><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>flex items-center<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span>
+     <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>radio<span class="token punctuation">"</span></span>
+     <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>default-radio<span class="token punctuation">"</span></span>
+     <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>w-4 h-4 text-green-600 bg-white border-gray-300 rounded-full focus:ring-green-600 focus:outline-none focus:ring-2<span class="token punctuation">"</span></span>
+     <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>default-radio<span class="token punctuation">"</span></span>
+     <span class="token punctuation">/&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>label</span> <span class="token attr-name">for</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>default-radio<span class="token punctuation">"</span></span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>text-gray-800 ms-3<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Default radio<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>label</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>flex items-center<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>
+     <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span>
+        <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>radio<span class="token punctuation">"</span></span>
+        <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>default-radio<span class="token punctuation">"</span></span>
+        <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>w-4 h-4 text-green-600 bg-white border-gray-300 rounded-full focus:ring-green-600 focus:outline-none focus:ring-2<span class="token punctuation">"</span></span>
+        <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>checked-radio<span class="token punctuation">"</span></span>
+        <span class="token attr-name">checked</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span><span class="token punctuation">"</span></span>
+        <span class="token punctuation">/&gt;</span></span>
+     <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>label</span> <span class="token attr-name">for</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>checked-radio<span class="token punctuation">"</span></span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>text-gray-800 ms-3<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>Checked radio<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>label</span><span class="token punctuation">&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">&gt;</span></span></code></pre>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="flex flex-col mb-10">
+									<div class="mb-4">
+										<h2 class="text-lg">Switches</h2>
+										<p>The default form of a toggle.</p>
+									</div>
+									<!-- Card -->
+									<div class="mb-6">
+										<ul class="nav nav-line-bottom !mb-4 border-b border-gray-300 pl-0 !overflow-x-hidden" id="pills-tab-inputSwitch" role="tablist">
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link active"
+													id="pills-inputSwitch-design-tab"
+													data-bs-toggle="pill"
+													href="forms.html#pills-inputSwitch-design"
+													role="tab"
+													aria-controls="pills-inputSwitch-design"
+													aria-selected="true"
+												>
+													Design
+												</a>
+											</li>
+											<li class="nav-item">
+												<a
+													class="inline-block py-3 font-semibold px-4 no-underline nav-link"
+													id="pills-inputSwitch-html-tab"
+													data-bs-toggle="pill"
+													href="forms.html#pills-inputSwitch-html"
+													role="tab"
+													aria-controls="pills-inputSwitch-html"
+													aria-selected="false"
+												>
+													HTML
+												</a>
+											</li>
+										</ul>
+										<!-- Tab content -->
+										<div class="tab-content" id="pills-tabContent-inputSwitch">
+											<div class="tab-pane tab-example-design fade show active" id="pills-inputSwitch-design" role="tabpanel" aria-labelledby="pills-inputSwitch-design-tab">
+												<div class="space-y-2">
+													<div>
+														<input
+															type="checkbox"
+															id="switch-default1"
+															class="relative w-[2.3rem] h-5 p-px bg-gray-200 border-transparent text-transparent rounded-full cursor-pointer transition-colors ease-in-out duration-200 focus:ring-green-600 disabled:opacity-50 disabled:pointer-events-none checked:bg-none checked:text-green-600 checked:border-green-600 focus:checked:border-green-600 before:inline-block before:w-4 before:h-4 before:bg-white checked:before:bg-green-200 before:translate-x-0 checked:before:translate-x-full before:rounded-full before:shadow before:transform before:ring-0 before:transition before:ease-in-out before:duration-200"
+															checked
+														/>
+														<label for="switch-default1" class="sr-only">switch</label>
+													</div>
+													<div>
+														<input
+															type="checkbox"
+															id="switch-default2"
+															class="relative w-[2.3rem] h-5 p-px bg-gray-200 border-transparent text-transparent rounded-full cursor-pointer transition-colors ease-in-out duration-200 focus:ring-green-600 disabled:opacity-50 disabled:pointer-events-none checked:bg-none checked:text-green-600 checked:border-green-600 focus:checked:border-green-600 before:inline-block before:w-4 before:h-4 before:bg-white checked:before:bg-green-200 before:translate-x-0 checked:before:translate-x-full before:rounded-full before:shadow before:transform before:ring-0 before:transition before:ease-in-out before:duration-200"
+														/>
+														<label for="switch-default2" class="sr-only">switch</label>
+													</div>
+												</div>
+											</div>
+											<div class="tab-pane tab-example-html fade" id="pills-inputSwitch-html" role="tabpanel" aria-labelledby="pills-inputSwitch-html-tab">
+												<pre class="language-markup" tabindex="0"><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span>
+	<span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>checkbox<span class="token punctuation">"</span></span>
+	<span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>switch-default1<span class="token punctuation">"</span></span>
+	<span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>relative w-[2.3rem] h-5 p-px bg-gray-200 border-transparent text-transparent rounded-full cursor-pointer transition-colors ease-in-out duration-200 focus:ring-green-600 disabled:opacity-50 disabled:pointer-events-none checked:bg-none checked:text-green-600 checked:border-green-600 focus:checked:border-green-600 before:inline-block before:w-4 before:h-4 before:bg-white checked:before:bg-green-200 before:translate-x-0 checked:before:translate-x-full before:rounded-full before:shadow before:transform before:ring-0 before:transition before:ease-in-out before:duration-200<span class="token punctuation">"</span></span>
+	<span class="token attr-name">checked</span>
+	<span class="token punctuation">/&gt;</span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>label</span> <span class="token attr-name">for</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>switch-default1<span class="token punctuation">"</span></span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>sr-only<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>switch<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>label</span><span class="token punctuation">&gt;</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span>
+	<span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>checkbox<span class="token punctuation">"</span></span>
+	<span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>switch-default2<span class="token punctuation">"</span></span>
+	<span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>relative w-[2.3rem] h-5 p-px bg-gray-200 border-transparent text-transparent rounded-full cursor-pointer transition-colors ease-in-out duration-200 focus:ring-green-600 disabled:opacity-50 disabled:pointer-events-none checked:bg-none checked:text-green-600 checked:border-green-600 focus:checked:border-green-600 before:inline-block before:w-4 before:h-4 before:bg-white checked:before:bg-green-200 before:translate-x-0 checked:before:translate-x-full before:rounded-full before:shadow before:transform before:ring-0 before:transition before:ease-in-out before:duration-200<span class="token punctuation">"</span></span>
+	<span class="token punctuation">/&gt;</span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>label</span> <span class="token attr-name">for</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>switch-default2<span class="token punctuation">"</span></span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>sr-only<span class="token punctuation">"</span></span><span class="token punctuation">&gt;</span></span>switch<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>label</span><span class="token punctuation">&gt;</span></span></code></pre>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</main>
+
+		<!-- Libs JS -->
+<script src="../assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/libs/simplebar/dist/simplebar.min.js"></script>
+
+<!-- Theme JS -->
+
+<script src="../assets/js/theme.min.js"></script>
+
+
+		<script src="../assets/libs/prismjs/prism.js"></script>
+		<script src="../assets/libs/prismjs/plugins/toolbar/prism-toolbar.min.js"></script>
+		<script src="../assets/libs/prismjs/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+		<script src="../assets/js/vendors/sidebar-menu.js"></script>
+	</body>
+</html>
